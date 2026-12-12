@@ -6,6 +6,7 @@ so the reply is searched for its outermost {...} rather than parsed whole.
 """
 
 import json
+import math
 import re
 from collections.abc import Callable
 from typing import Any, TypeVar
@@ -28,8 +29,9 @@ def json_object_in(reply: str) -> dict[str, Any] | None:
 
 
 def is_number(value: Any) -> bool:
-    """Whether a JSON value is a number (not a boolean, which Python counts as one)."""
-    return isinstance(value, int | float) and not isinstance(value, bool)
+    """Whether a JSON value is a finite number. Booleans don't count (Python treats
+    them as numbers), nor do NaN and infinity (Python's JSON reader accepts them)."""
+    return isinstance(value, int | float) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def entries_from_reply(

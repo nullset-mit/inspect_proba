@@ -23,3 +23,10 @@ def test_a_reply_missing_an_option_or_without_json_is_unreadable():
     reply = json.dumps({"verdict": {"support": 1}, "numbers": 0.5})
     assert answers_from_verbalized_reply(reply, QUESTIONS) is None
     assert answers_from_verbalized_reply("no json here", QUESTIONS) is None
+
+
+def test_non_finite_or_all_zero_probabilities_are_unreadable():
+    nan = '{"reasoning": "x", "verdict": {"support": 1, "neutral": 0, "contradict": 0}, "numbers": NaN}'
+    assert answers_from_verbalized_reply(nan, QUESTIONS) is None
+    zeros = json.dumps({"verdict": {"support": 0, "neutral": 0, "contradict": 0}, "numbers": 0.5})
+    assert answers_from_verbalized_reply(zeros, QUESTIONS) is None

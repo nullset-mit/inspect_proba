@@ -18,7 +18,7 @@ from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
 from inspect_proba.methods.sampled.reading import answers_from_runs
 from inspect_proba.methods.solver import answering_solver
-from inspect_proba.reading.answers import Answers
+from inspect_proba.reading.answers import Answers, every_question_unanswered
 from inspect_proba.reading.plain_answers import PlainAnswer, plain_answers_from_reply
 
 METHOD = "sampled"
@@ -46,7 +46,8 @@ async def ask_sampled(
     readable = [run for run in runs if run is not None]
     diagnostics = {"runs": settings.runs, "readable_runs": len(readable), "votes": readable}
     if not readable:
-        return Answers(method=METHOD, diagnostics=diagnostics)
+        unanswered = every_question_unanswered(questions, "no readable runs")
+        return Answers(method=METHOD, unanswered=unanswered, diagnostics=diagnostics)
     answers = answers_from_runs(readable, questions, settings.smoothing)
     return Answers(method=METHOD, answers=answers, diagnostics=diagnostics)
 

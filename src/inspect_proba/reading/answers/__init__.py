@@ -6,6 +6,7 @@ from inspect_proba.reading.answers.answer_set import (
     Answers,
     answers_from_metadata,
     answers_to_metadata,
+    every_question_unanswered,
 )
 from inspect_proba.reading.answers.choice_answer import (
     ChoiceAnswer,
@@ -24,5 +25,6 @@ __all__ = [
     "answers_from_metadata",
     "answers_to_metadata",
     "choice_answer_from_probabilities",
+    "every_question_unanswered",
     "score_answer_from_probabilities",
 ]

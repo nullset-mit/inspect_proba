@@ -1,11 +1,13 @@
 """Reading code probabilities: each answer code's probability as the model's
-first token, shared by the option and P(True) methods.
+first token, and the answers they add up to.
 
 Only the most likely first tokens are reported (top_logprobs), so a code
 outside them counts as probability 0. A code counts only as its own token:
 " A" with a leading space is a different token. The codes' total, the
 valid-code mass, says how much of the model's probability went to a
-well-formed answer; questions below LOW_VALID_MASS are flagged.
+well-formed answer; questions below LOW_VALID_MASS are flagged. Orders where no code
+was among the likely tokens carry no evidence about the answer; the methods
+leave them out.
 """
 
 import math
@@ -19,6 +21,8 @@ from inspect_proba.reading.probabilities import normalised
 
 # Below this share of probability on the answer codes, a question is flagged.
 LOW_VALID_MASS = 0.93
+
+NO_CODE_EVIDENCE = "no answer code among the model's likely first tokens"
 
 
 @dataclass(frozen=True)
@@ -43,9 +47,14 @@ class CodedReply:
     def probabilities(self) -> dict[str, float]:
         """Each answer's probability (not each code's), renormalised over the answers.
 
-        With no code among the likely tokens, the probability is spread evenly."""
+        Only meaningful when the codes hold some probability (`has_evidence`)."""
         renormalised = normalised(self.code_probabilities)
         return {self.question.answer_for_code(code): p for code, p in renormalised.items()}
+
+    @property
+    def has_evidence(self) -> bool:
+        """Whether any answer code was among the model's likely first tokens."""
+        return self.valid_mass > 0
 
     def record(self) -> dict[str, Any]:
         """This order as logged: which answer each code stood for, and the codes'
@@ -82,6 +91,11 @@ def reply_for(question: CodedQuestion, output: ModelOutput) -> CodedReply:
 def replies_about(name: str, replies: list[CodedReply]) -> list[CodedReply]:
     """The replies to the question called `name`, in every order it was asked."""
     return [reply for reply in replies if reply.question.name == name]
+
+
+def with_evidence(replies: list[CodedReply]) -> list[CodedReply]:
+    """The replies where some answer code was among the likely first tokens."""
+    return [reply for reply in replies if reply.has_evidence]
 
 
 def valid_mass_diagnostics(replies: list[CodedReply], names: list[str]) -> dict[str, Any]:

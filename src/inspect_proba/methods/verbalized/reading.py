@@ -2,7 +2,9 @@
 
 Stated probabilities are taken at face value but tidied up: a Choice's or
 Score's are normalised to sum to one, and a YesNo's is clipped into [0, 1].
-A reply missing any question, or with a malformed value, gives no answers.
+A reply missing any question, or with a malformed value (not a finite number,
+or a Choice or Score whose stated probabilities are all zero or less), gives
+no answers.
 """
 
 from typing import Any
@@ -25,6 +27,8 @@ def stated_option_probabilities(question: OptionQuestion, stated: Any) -> Answer
     if not isinstance(stated, dict) or set(stated) != set(option_names_of(question)):
         return None
     if not all(is_number(value) for value in stated.values()):
+        return None
+    if sum(max(0.0, value) for value in stated.values()) == 0:
         return None
     return answer_from_option_probabilities(question, normalised(stated))
 

@@ -16,7 +16,7 @@ from inspect_proba.asking.state import State
 from inspect_proba.methods.solver import answering_solver
 from inspect_proba.methods.verbalized.asking import VERBALIZED
 from inspect_proba.methods.verbalized.reading import answers_from_verbalized_reply
-from inspect_proba.reading.answers import Answers
+from inspect_proba.reading.answers import Answers, every_question_unanswered
 
 METHOD = "verbalized"
 
@@ -30,7 +30,11 @@ async def ask_verbalized(
     prompt = reply_prompt(state, questions, VERBALIZED, settings.framing)
     output = await model.generate(prompt, config=config)
     answers = answers_from_verbalized_reply(output.completion, questions)
-    return Answers(method=METHOD, answers=answers or {}, diagnostics={"reply": output.completion})
+    diagnostics = {"reply": output.completion}
+    if answers is None:
+        unanswered = every_question_unanswered(questions, "unreadable reply")
+        return Answers(method=METHOD, unanswered=unanswered, diagnostics=diagnostics)
+    return Answers(method=METHOD, answers=answers, diagnostics=diagnostics)
 
 
 @solver

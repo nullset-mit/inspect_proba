@@ -8,11 +8,8 @@ per question.
 
 from inspect_ai.model import ResponseSchema
 
-from inspect_proba.asking.plain_answer import PLAIN_ANSWER
 from inspect_proba.asking.questions import Questions
 from inspect_proba.asking.reply_format import json_shape, reasoning_first_schema
-
-__all__ = ["PLAIN_ANSWER", "confidence_prompt", "confidence_schema"]
 
 CONFIDENCE_TASK = "For each of your answers above, give your probability that it is correct."
 CONFIDENCE_RULE = "Each value is a single number from 0 to 1."

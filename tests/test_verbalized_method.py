@@ -26,9 +26,10 @@ def test_verbalized_reads_the_stated_probabilities():
     assert model.configs[0].temperature == 0.0
 
 
-def test_an_unreadable_reply_gives_no_answers_but_keeps_the_reply():
+def test_an_unreadable_reply_leaves_every_question_unanswered_and_keeps_the_reply():
     answers = run(FakeModel(lambda prompt: "I am not sure."))
     assert answers.answers == {} and answers.diagnostics["reply"] == "I am not sure."
+    assert answers.unanswered == {"verdict": "unreadable reply", "numbers": "unreadable reply"}
 
 
 def test_verbalized_scores_give_an_expected_level():

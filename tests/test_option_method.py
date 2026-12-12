@@ -72,3 +72,24 @@ def test_a_score_is_read_from_its_level_codes_in_both_orders():
     urgency = score_in(run(model, RUBRIC), "urgency")
     assert urgency.probabilities == pytest.approx({0: 0.1, 1: 0.1, 2: 0.8})
     assert len(model.prompts) == 2
+
+
+def test_a_question_whose_codes_never_appear_is_unanswered_not_uniform():
+    model = FakeModel(lambda prompt: next_token_output({"Sure": 0.9, "I": 0.1}))
+    answers = run(model)
+    assert answers.answers == {}
+    assert answers.unanswered == {
+        "verdict": "no answer code among the model's likely first tokens",
+        "numbers": "no answer code among the model's likely first tokens",
+    }
+
+
+def test_orders_without_evidence_are_left_out_of_the_average():
+    def reply(prompt):
+        if "Options:\nYes" in prompt:  # yes first: the codes never appear
+            return next_token_output({"Sure": 1.0})
+        return next_token_output({"No": 0.8, "Yes": 0.2})
+
+    answers = run(model := FakeModel(reply))
+    assert yes_no_in(answers, "numbers").probability == pytest.approx(0.2)
+    assert answers.diagnostics["valid_mass"]["numbers"] == 0.0 and len(model.prompts) == 5

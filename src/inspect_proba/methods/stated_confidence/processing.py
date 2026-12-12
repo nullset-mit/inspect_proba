@@ -7,22 +7,19 @@ generations per sample.
 from inspect_ai.model import ChatMessage, ChatMessageAssistant, ChatMessageUser, Model
 from inspect_ai.solver import Solver, solver
 
+from inspect_proba.asking.plain_answer import PLAIN_ANSWER
 from inspect_proba.asking.questions import Questions, check_question_names
 from inspect_proba.asking.reply_format import reply_prompt, reply_schema
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
 from inspect_proba.methods.solver import answering_solver
-from inspect_proba.methods.stated_confidence.asking import (
-    PLAIN_ANSWER,
-    confidence_prompt,
-    confidence_schema,
-)
+from inspect_proba.methods.stated_confidence.asking import confidence_prompt, confidence_schema
 from inspect_proba.methods.stated_confidence.reading import (
     answers_with_confidences,
     confidences_from_reply,
-    plain_answers_from_reply,
 )
-from inspect_proba.reading.answers import Answers
+from inspect_proba.reading.answers import Answers, every_question_unanswered
+from inspect_proba.reading.plain_answers import plain_answers_from_reply
 
 METHOD = "stated_confidence"
 
@@ -56,12 +53,16 @@ async def ask_stated_confidence(
     answer_reply = conversation[-1].text
     plain = plain_answers_from_reply(answer_reply, questions)
     if plain is None:
-        return Answers(method=METHOD, diagnostics={"answer_reply": answer_reply})
+        unanswered = every_question_unanswered(questions, "unreadable answer")
+        return Answers(
+            method=METHOD, unanswered=unanswered, diagnostics={"answer_reply": answer_reply}
+        )
     confidence_reply = await confidence_turn(model, conversation, questions, settings)
     confidences = confidences_from_reply(confidence_reply, questions)
     diagnostics = {"answer_reply": answer_reply, "confidence_reply": confidence_reply}
     if confidences is None:
-        return Answers(method=METHOD, diagnostics=diagnostics)
+        unanswered = every_question_unanswered(questions, "unreadable confidences")
+        return Answers(method=METHOD, unanswered=unanswered, diagnostics=diagnostics)
     answers = answers_with_confidences(plain, confidences, questions)
     return Answers(method=METHOD, answers=answers, diagnostics=diagnostics)
 

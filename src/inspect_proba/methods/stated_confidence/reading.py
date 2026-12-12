@@ -14,10 +14,8 @@ from inspect_proba.asking.questions import Question, Questions, YesNo
 from inspect_proba.reading.answers import Answer, YesNoAnswer
 from inspect_proba.reading.json_reply import entries_from_reply, is_number
 from inspect_proba.reading.option_answers import answer_from_chosen_option
-from inspect_proba.reading.plain_answers import PlainAnswer, plain_answers_from_reply
+from inspect_proba.reading.plain_answers import PlainAnswer
 from inspect_proba.reading.probabilities import clipped_to_unit_interval
-
-__all__ = ["answers_with_confidences", "confidences_from_reply", "plain_answers_from_reply"]
 
 
 def confidence(question: Question, value: Any) -> float | None:

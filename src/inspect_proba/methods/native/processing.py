@@ -12,7 +12,7 @@ from inspect_proba.asking.state import State
 from inspect_proba.methods.native.asking import handoff_message
 from inspect_proba.methods.native.reading import answers_from_output
 from inspect_proba.methods.solver import answering_solver
-from inspect_proba.reading.answers import Answers
+from inspect_proba.reading.answers import Answers, every_question_unanswered
 
 METHOD = "native"
 
@@ -25,7 +25,8 @@ async def ask_native(
     output = await model.generate([handoff_message(state, questions)], config=GenerateConfig())
     answers = answers_from_output(output)
     if answers is None:
-        return Answers(method=METHOD, diagnostics={"error": "the service returned no answers"})
+        unanswered = every_question_unanswered(questions, "the service returned no answers")
+        return Answers(method=METHOD, unanswered=unanswered)
     return answers
 
 

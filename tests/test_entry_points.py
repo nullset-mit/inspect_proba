@@ -82,7 +82,7 @@ def test_every_method_has_a_reply_here():
 @pytest.mark.parametrize("method", sorted(ASK_BY_METHOD))
 def test_each_question_gets_its_promised_answer_type(method):
     answers = ask(method, FakeModel(REPLIES[method]))
-    assert answers.method == method
+    assert answers.method == method and answers.unanswered == {}
     assert isinstance(answers.answers["verdict"], ChoiceAnswer)
     assert isinstance(answers.answers["numbers"], YesNoAnswer)
     assert isinstance(answers.answers["urgency"], ScoreAnswer)

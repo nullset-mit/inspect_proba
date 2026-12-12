@@ -2,6 +2,7 @@
 they are kept in the sample's metadata so that scorers and analysis can find
 them in the Inspect log."""
 
+from collections.abc import Iterable
 from typing import Annotated, Any
 
 from pydantic import BaseModel, Field
@@ -21,14 +22,16 @@ class Answers(BaseModel):
 
     Attributes:
         method: How the probabilities were obtained, such as "verbalized".
-        answers: Each question's answer, by question name. Empty when the
-            model's reply could not be read.
+        answers: Each question's answer, by question name.
+        unanswered: The questions without an answer, each with the reason,
+            such as "unreadable reply". A question is never in both.
         diagnostics: Method-specific details worth keeping in the log, such as
             the share of probability on the answer codes, or raw votes.
     """
 
     method: str
     answers: dict[str, Answer] = {}
+    unanswered: dict[str, str] = {}
     diagnostics: dict[str, Any] = {}
 
     def is_complete(self, question_names: list[str]) -> bool:
@@ -49,6 +52,11 @@ class Answers(BaseModel):
         """The answer to the YesNo question `name`, or None if it has none."""
         answer = self.answers.get(name)
         return answer if isinstance(answer, YesNoAnswer) else None
+
+
+def every_question_unanswered(names: Iterable[str], reason: str) -> dict[str, str]:
+    """The `unanswered` entry for a reply that answers none of the questions."""
+    return dict.fromkeys(names, reason)
 
 
 def answers_to_metadata(answers: Answers) -> dict[str, Any]:
