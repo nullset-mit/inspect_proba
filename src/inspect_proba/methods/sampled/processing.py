@@ -11,18 +11,15 @@ import asyncio
 from inspect_ai.model import Model
 from inspect_ai.solver import Solver, solver
 
+from inspect_proba.asking.plain_answer import PLAIN_ANSWER
 from inspect_proba.asking.questions import Questions
 from inspect_proba.asking.reply_format import reply_prompt, reply_schema
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
-from inspect_proba.methods.sampled.asking import PLAIN_ANSWER
-from inspect_proba.methods.sampled.reading import (
-    PlainAnswer,
-    answers_from_runs,
-    plain_answers_from_reply,
-)
+from inspect_proba.methods.sampled.reading import answers_from_runs
 from inspect_proba.methods.solver import answering_solver
 from inspect_proba.reading.answers import Answers
+from inspect_proba.reading.plain_answers import PlainAnswer, plain_answers_from_reply
 
 METHOD = "sampled"
 

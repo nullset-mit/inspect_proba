@@ -1,11 +1,13 @@
 """The ways of getting probabilities out of a model, by name.
 
-Each method is a folder with three files: asking.py (the prompt, before the
-call), reading.py (the reply, after it) and processing.py (running the call).
-processing.py defines an `ask_*` function with the signature of `Ask` in
-solver.py, (model, state, questions, settings) -> Answers, which can be called
-with any model, such as a grader (ASK_BY_METHOD), and a registered solver for
-tasks (SOLVER_BY_METHOD). A new method adds a folder here and one entry in
+Each method is a folder holding what is particular to it: asking.py (its own
+prompt or the orders it asks in, before the call), reading.py (its own
+calculation, after the call) and processing.py (running the call). Pieces two
+methods share live in asking/ and reading/ (and coded_calls.py), so a method
+folder may lack asking.py. processing.py defines an `ask_*` function with the
+signature of `Ask` in solver.py, (model, state, questions, settings) ->
+Answers, which can be called with any model, such as a grader
+(ASK_BY_METHOD), and a registered solver for tasks (SOLVER_BY_METHOD). A new method adds a folder here and one entry in
 each table.
 
 | method            | probabilities from                                    | log-probabilities |

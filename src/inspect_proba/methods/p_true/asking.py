@@ -8,8 +8,8 @@ with True first and with False first, against position bias. The prompts are
 the option method's coded prompts.
 """
 
+from inspect_proba.asking.coded_questions import CodedOption, CodedQuestion
 from inspect_proba.asking.questions import Question, Questions, Score, YesNo, options_of
-from inspect_proba.methods.option.asking import CodedOption, CodedQuestion
 
 TEMPLATE_VERSION = "p_true-1"
 TRUE_ANSWER, FALSE_ANSWER = "true", "false"

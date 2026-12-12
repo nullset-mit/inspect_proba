@@ -7,9 +7,9 @@ is asked on its own. For a YesNo, P(True) of "yes" is the probability of yes.
 """
 
 from inspect_proba.asking.questions import Question, YesNo
-from inspect_proba.methods.option.reading import CodedReply
 from inspect_proba.methods.p_true.asking import TRUE_ANSWER, YES_PROPOSAL, proposals
 from inspect_proba.reading.answers import Answer, YesNoAnswer
+from inspect_proba.reading.code_probabilities import CodedReply
 from inspect_proba.reading.option_answers import answer_from_option_probabilities
 from inspect_proba.reading.probabilities import normalised
 

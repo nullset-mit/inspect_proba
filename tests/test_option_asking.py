@@ -1,11 +1,7 @@
 from fakes import NUMBERS, STATE, URGENCY, VERDICT
 
-from inspect_proba.methods.option.asking import (
-    choice_orders,
-    coded_prompt,
-    score_orders,
-    yes_no_orders,
-)
+from inspect_proba.asking.coded_questions import coded_prompt
+from inspect_proba.methods.option.asking import choice_orders, score_orders, yes_no_orders
 
 
 def choice_rotations(name, question):

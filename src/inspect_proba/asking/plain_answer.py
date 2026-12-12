@@ -1,6 +1,8 @@
 """Asking for a plain answer: for a Choice or a Score, the option (or level)
-that applies; for a YesNo, true or false. The prompt itself is built by
-asking/reply_format.py from PLAIN_ANSWER.
+that applies; for a YesNo, true or false. The sampled method asks this
+several times; the stated-confidence method asks it once before asking how
+sure the model is. The prompt itself is built by reply_format.py from
+PLAIN_ANSWER.
 """
 
 from typing import Any

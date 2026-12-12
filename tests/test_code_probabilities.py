@@ -3,7 +3,7 @@ from fakes import VERDICT, next_token_output
 from inspect_ai.model import ModelOutput
 
 from inspect_proba.methods.option.asking import choice_orders
-from inspect_proba.methods.option.reading import reply_for
+from inspect_proba.reading.code_probabilities import reply_for
 
 
 def test_code_probabilities_are_renormalised_and_report_their_mass():

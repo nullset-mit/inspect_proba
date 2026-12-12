@@ -1,16 +1,16 @@
 """Asking for an answer, then for the confidence in it.
 
-The first turn is the plain-answer prompt the sampled method uses
-(PLAIN_ANSWER). The second turn, after the model's answers, asks how likely
+The first turn is the shared plain-answer prompt (asking/plain_answer.py).
+The second turn, after the model's answers, asks how likely
 each answer is to be correct, as JSON: reasoning first, then one probability
 per question.
 """
 
 from inspect_ai.model import ResponseSchema
 
+from inspect_proba.asking.plain_answer import PLAIN_ANSWER
 from inspect_proba.asking.questions import Questions
 from inspect_proba.asking.reply_format import json_shape, reasoning_first_schema
-from inspect_proba.methods.sampled.asking import PLAIN_ANSWER
 
 __all__ = ["PLAIN_ANSWER", "confidence_prompt", "confidence_schema"]
 

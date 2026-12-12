@@ -2,7 +2,8 @@ import json
 
 from fakes import QUESTIONS, URGENCY
 
-from inspect_proba.methods.sampled.reading import answers_from_runs, plain_answers_from_reply
+from inspect_proba.methods.sampled.reading import answers_from_runs
+from inspect_proba.reading.plain_answers import plain_answers_from_reply
 
 
 def test_plain_answers_must_be_allowed_values():

@@ -5,9 +5,9 @@ import json
 
 from fakes import QUESTIONS, STATE, URGENCY
 
+from inspect_proba.asking.plain_answer import PLAIN_ANSWER
 from inspect_proba.asking.question_text import question_block
 from inspect_proba.asking.reply_format import DEFAULT_FRAMING, reply_prompt, reply_schema
-from inspect_proba.methods.sampled.asking import PLAIN_ANSWER
 from inspect_proba.methods.verbalized.asking import VERBALIZED
 
 

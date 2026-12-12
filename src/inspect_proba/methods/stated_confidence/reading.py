@@ -1,6 +1,6 @@
 """Reading the stated confidences, and combining them with the answers.
 
-The first turn's plain answers are read as the sampled method reads them.
+The first turn's plain answers are read with reading/plain_answers.py.
 The second turn gives one probability per question, clipped into [0, 1].
 A YesNo answer then becomes a full probability of yes: the confidence for a
 yes, one minus it for a no. A Choice or Score answer keeps only the
@@ -11,10 +11,10 @@ others, since splitting the rest among them would be a guess.
 from typing import Any
 
 from inspect_proba.asking.questions import Question, Questions, YesNo
-from inspect_proba.methods.sampled.reading import PlainAnswer, plain_answers_from_reply
 from inspect_proba.reading.answers import Answer, YesNoAnswer
 from inspect_proba.reading.json_reply import entries_from_reply, is_number
 from inspect_proba.reading.option_answers import answer_from_chosen_option
+from inspect_proba.reading.plain_answers import PlainAnswer, plain_answers_from_reply
 from inspect_proba.reading.probabilities import clipped_to_unit_interval
 
 __all__ = ["answers_with_confidences", "confidences_from_reply", "plain_answers_from_reply"]
