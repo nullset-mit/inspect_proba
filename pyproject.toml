@@ -16,9 +16,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Jev, TypeSafe AI's judging model (the typesafe provider).
+typesafe = ["typesafe-sdk>=0.7.6"]
 dev = ["pytest", "ruff", "pyright"]
 
-# Registers the methods with Inspect.
+# Registers the methods and the providers with Inspect.
 [project.entry-points.inspect_ai]
 inspect_proba = "inspect_proba._registry"
 

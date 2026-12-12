@@ -57,3 +57,6 @@ Task(dataset=samples, solver=verbalized(questions))
 - `stated_confidence`: the model answers, then says how likely each answer is
   to be correct. A Choice or Score gets only the confidence in its answer.
   Works with any chat model.
+- `native`: the model answers the typed questions itself and reports its own
+  probabilities. For Jev, TypeSafe AI's judging model: `typesafe/jev-latest`,
+  with `pip install "inspect-proba[typesafe]"` and `TYPESAFE_API_KEY`.
