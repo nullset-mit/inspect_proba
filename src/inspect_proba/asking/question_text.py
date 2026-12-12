@@ -25,6 +25,13 @@ def meaning_lines(question: Question) -> list[str]:
     ]
 
 
+def question_block(name: str, question: Question, request: str) -> str:
+    """One question: its name, instructions and what the method asks for, then the
+    meanings of its answers."""
+    first_line = f"{name}: {question.instructions} {request}"
+    return "\n".join([first_line, *meaning_lines(question)])
+
+
 def english_list(names: list[str]) -> str:
     """Names joined for a sentence: "a", "a and b", "a, b and c"."""
     if len(names) <= 1:

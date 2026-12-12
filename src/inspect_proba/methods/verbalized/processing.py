@@ -10,10 +10,11 @@ from inspect_ai.model import Model
 from inspect_ai.solver import Solver, solver
 
 from inspect_proba.asking.questions import Questions
+from inspect_proba.asking.reply_format import reply_prompt, reply_schema
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
 from inspect_proba.methods.solver import answering_solver
-from inspect_proba.methods.verbalized.asking import verbalized_prompt, verbalized_schema
+from inspect_proba.methods.verbalized.asking import VERBALIZED
 from inspect_proba.methods.verbalized.reading import answers_from_verbalized_reply
 from inspect_proba.reading.answers import Answers
 
@@ -24,8 +25,8 @@ async def ask_verbalized(
     model: Model, state: State, questions: Questions, settings: AskSettings
 ) -> Answers:
     """Ask once for stated probabilities; no answers if the reply can't be read."""
-    config = settings.reply_config(verbalized_schema(questions))
-    prompt = verbalized_prompt(state, questions, settings.framing)
+    config = settings.reply_config(reply_schema(questions, VERBALIZED))
+    prompt = reply_prompt(state, questions, VERBALIZED, settings.framing)
     output = await model.generate(prompt, config=config)
     answers = answers_from_verbalized_reply(output.completion, questions)
     return Answers(method=METHOD, answers=answers or {}, diagnostics={"reply": output.completion})
