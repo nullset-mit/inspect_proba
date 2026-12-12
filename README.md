@@ -1,0 +1,54 @@
+# inspect-proba
+
+Ask a language model typed questions and get a probability for every answer,
+on [Inspect AI](https://inspect.aisi.org.uk/).
+
+```bash
+pip install inspect-proba
+```
+
+## Use
+
+```python
+import asyncio
+
+from inspect_ai.model import get_model
+from inspect_proba import AskSettings, Choice, Score, YesNo
+from inspect_proba.methods.verbalized import ask_verbalized
+
+state = {
+    "article": "The council approved a 3 million pound budget.",
+    "headline": "Council rejects 30 million pound budget",
+}
+questions = {
+    "verdict": Choice(
+        instructions="How does the article relate to the headline?",
+        criteria={"support": None, "neutral": None, "contradict": None},
+    ),
+    "number_wrong": YesNo(instructions="Does the headline get a number wrong?"),
+    "severity": Score(
+        instructions="How serious is the headline's problem?",
+        criteria=["accurate", "misleading", "false"],
+    ),
+}
+
+model = get_model("openai/gpt-6-luna")
+answers = asyncio.run(ask_verbalized(model, state, questions, AskSettings()))
+
+answers.choice_answer("verdict")       # the choice, and a probability per option
+answers.yes_no_answer("number_wrong")  # the probability of yes
+answers.score_answer("severity")       # the expected score, and a probability per level
+```
+
+In an Inspect task, use the solver; each sample's `metadata["state"]` is what
+it asks about, and `answers_from_metadata` reads the answers back from the log:
+
+```python
+from inspect_proba.methods.verbalized import verbalized
+
+Task(dataset=samples, solver=verbalized(questions))
+```
+
+## Methods
+
+- `verbalized`: the model states its probabilities. Works with any chat model.
