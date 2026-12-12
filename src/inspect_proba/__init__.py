@@ -1,8 +1,7 @@
 """inspect-proba: probabilities for typed questions from language models.
 
-Ask a model questions about a state (Choice, YesNo or Score) with a method
-(so far: verbalized) and get answers with probabilities, stored in the
-Inspect log.
+Ask a model questions about a state (Choice, YesNo or Score) with one of six
+methods and get answers with probabilities, stored in the Inspect log.
 """
 
 from inspect_proba.asking.questions import Choice, Questions, Score, YesNo, YesNoCriteria
