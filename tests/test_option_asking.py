@@ -1,7 +1,14 @@
+import pytest
 from fakes import NUMBERS, STATE, URGENCY, VERDICT
 
+from inspect_proba import Choice, YesNo
 from inspect_proba.asking.coded_questions import coded_prompt
-from inspect_proba.methods.option.asking import choice_orders, score_orders, yes_no_orders
+from inspect_proba.methods.option.asking import (
+    all_question_orders,
+    choice_orders,
+    score_orders,
+    yes_no_orders,
+)
 
 
 def choice_rotations(name, question):
@@ -39,3 +46,19 @@ def test_a_coded_prompt_shows_the_material_options_and_reply_rule():
     assert "Question: How does the article relate to the headline?" in text
     assert "A: The article supports it." in text
     assert text.endswith("Reply with the option code only.")
+
+
+def test_options_without_meanings_are_shown_by_name_in_every_order():
+    bare = Choice(instructions="Which?", criteria={"support": None, "contradict": None})
+    first, second = choice_orders("verdict", bare, "rotations")
+    assert coded_prompt(STATE, first) != coded_prompt(STATE, second)
+    assert "A: support\nB: contradict" in coded_prompt(STATE, first)
+    # A YesNo's code is its own name, so it isn't repeated.
+    undescribed = YesNo(instructions="Is a number wrong?")
+    assert "Options:\nYes\nNo" in coded_prompt(STATE, yes_no_orders("x", undescribed)[0])
+
+
+def test_more_options_than_letter_codes_is_rejected_before_asking():
+    many = Choice(instructions="Which?", criteria={f"option{i}": None for i in range(27)})
+    with pytest.raises(ValueError, match="at most 26"):
+        all_question_orders({"many": many}, "rotations")

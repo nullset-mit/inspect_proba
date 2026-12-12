@@ -16,16 +16,18 @@ from typing import Literal
 from inspect_proba.asking.coded_questions import (
     CodedOption,
     CodedQuestion,
+    check_codes_suffice,
     given_and_reversed,
     lettered,
 )
 from inspect_proba.asking.questions import Choice, Question, Questions, Score, YesNo, options_of
 
 # Bump when the wording changes, so logs say which prompt produced them.
-TEMPLATE_VERSION = "option-1"
+TEMPLATE_VERSION = "option-2"
 
 # How a Choice is ordered: every rotation, or just as given and reversed.
 ChoiceOrders = Literal["rotations", "given_and_reversed"]
+
 # A YesNo's codes; each also names the answer it stands for.
 YES_CODE, NO_CODE = "Yes", "No"
 
@@ -46,7 +48,8 @@ def score_orders(name: str, question: Score) -> list[CodedQuestion]:
 
     Each option shows its level number, since the code letters don't."""
     levels = [
-        (level, f"level {level}: {meaning}") for level, meaning in options_of(question).items()
+        (level, f"level {level}: {meaning}" if meaning else f"level {level}")
+        for level, meaning in options_of(question).items()
     ]
     return given_and_reversed(name, question.instructions, levels)
 
@@ -72,6 +75,7 @@ def question_orders(name: str, question: Question, orders: ChoiceOrders) -> list
 
 def all_question_orders(questions: Questions, orders: ChoiceOrders) -> list[CodedQuestion]:
     """Every order of every question."""
+    check_codes_suffice(questions)
     asked = []
     for name, question in questions.items():
         asked.extend(question_orders(name, question, orders))

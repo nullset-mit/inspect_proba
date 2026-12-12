@@ -16,7 +16,10 @@ def test_every_option_or_level_is_proposed_and_yes_for_yes_no():
 def test_a_proposal_is_shown_with_its_meaning():
     assert "Proposed answer: neutral (Neither.)" in proposal_text(VERDICT, "neutral")
     assert "Proposed answer: level 2 (Today)" in proposal_text(URGENCY, "2")
-    assert proposal_text(NUMBERS, "yes").endswith("Is the proposed answer correct?")
+    yes_no = proposal_text(NUMBERS, "yes")
+    # The yes/no definitions come with the proposal, as in every other method.
+    assert "   - yes: A number is wrong.\n   - no: The numbers are right." in yes_no
+    assert yes_no.endswith("Proposed answer: yes\n\nIs the proposed answer correct?")
 
 
 def test_each_proposal_is_asked_with_true_first_and_with_false_first():

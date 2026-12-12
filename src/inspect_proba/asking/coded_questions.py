@@ -7,6 +7,7 @@ which questions to code and in which orders.
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from inspect_proba.asking.questions import Questions, YesNo, options_of
 from inspect_proba.asking.reply_format import DEFAULT_FRAMING
 from inspect_proba.asking.state import State, render_state
 
@@ -66,9 +67,21 @@ def given_and_reversed(
     return [lettered(name, instructions, options), lettered(name, instructions, reversed_options)]
 
 
+def check_codes_suffice(questions: Questions) -> None:
+    """Raise ValueError, before anything is asked, if a question has more options
+    than there are letter codes."""
+    for name, question in questions.items():
+        if not isinstance(question, YesNo) and len(options_of(question)) > len(LETTER_CODES):
+            raise ValueError(
+                f"{name}: the option method codes at most {len(LETTER_CODES)} options or levels"
+            )
+
+
 def option_line(option: CodedOption) -> str:
-    """One option as a line of the prompt."""
-    return f"{option.code}: {option.meaning}" if option.meaning else option.code
+    """One option as a line of the prompt: its code and meaning, or its code and
+    name when it has no meaning (a YesNo's code is its own name)."""
+    label = option.meaning or (option.answer if option.answer != option.code else None)
+    return f"{option.code}: {label}" if label else option.code
 
 
 def coded_prompt(state: State, question: CodedQuestion, framing: str | None = None) -> str:
