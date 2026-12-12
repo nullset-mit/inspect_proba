@@ -27,6 +27,8 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 100
+# Keep the README's code examples as written.
+extend-exclude = ["README.md"]
 
 [tool.ruff.lint]
 # C901: complexity; PLR0913/PLR0915: argument and statement counts; N: naming;

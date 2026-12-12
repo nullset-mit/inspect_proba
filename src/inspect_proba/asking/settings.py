@@ -24,17 +24,23 @@ class AskSettings:
         framing: A sentence introducing the material, such as "You will read
             a news article and a headline written for it."; a neutral one is
             used when it is None.
+        runs: How many answers the sampled method draws.
+        sampling_temperature: The temperature of those draws.
+        smoothing: Added to every vote count, so no answer gets probability 0.
     """
 
     structured_output: bool = True
     max_tokens: int = 600
     reasoning_effort: ReasoningEffort | None = None
     framing: str | None = None
+    runs: int = 10
+    sampling_temperature: float = 1.0
+    smoothing: float = 0.5
 
-    def reply_config(self, schema: ResponseSchema) -> GenerateConfig:
-        """Generation settings for a JSON reply, at temperature 0."""
+    def reply_config(self, schema: ResponseSchema, temperature: float = 0.0) -> GenerateConfig:
+        """Generation settings for a JSON reply, at temperature 0 unless given."""
         return GenerateConfig(
-            temperature=0.0,
+            temperature=temperature,
             max_tokens=self.max_tokens,
             reasoning_effort=self.reasoning_effort,
             response_schema=schema if self.structured_output else None,

@@ -1,3 +1,3 @@
 """What Inspect loads through the package's entry point: the methods' solvers."""
 
-from inspect_proba.methods import verbalized  # noqa: F401
+from inspect_proba.methods import sampled, verbalized  # noqa: F401

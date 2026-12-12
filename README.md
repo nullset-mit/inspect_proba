@@ -52,3 +52,5 @@ Task(dataset=samples, solver=verbalized(questions))
 ## Methods
 
 - `verbalized`: the model states its probabilities. Works with any chat model.
+- `sampled`: the model answers several times (10 by default) at temperature 1,
+  and the answers are counted. Works with any chat model.
