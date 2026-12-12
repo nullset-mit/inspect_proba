@@ -64,3 +64,18 @@ class AskSettings:
             logprobs=True,
             top_logprobs=self.top_logprobs,
         )
+
+    def __post_init__(self) -> None:
+        """Reject settings no method could use, before any model is called."""
+        checks = {
+            "max_tokens must be at least 1": self.max_tokens >= 1,
+            "runs must be at least 1": self.runs >= 1,
+            "sampling_temperature must not be negative": self.sampling_temperature >= 0,
+            "smoothing must not be negative": self.smoothing >= 0,
+            "top_logprobs must be at least 1": self.top_logprobs >= 1,
+            "choice_orders must be rotations or given_and_reversed": self.choice_orders
+            in ("rotations", "given_and_reversed"),
+        }
+        problems = [problem for problem, ok in checks.items() if not ok]
+        if problems:
+            raise ValueError("; ".join(problems))

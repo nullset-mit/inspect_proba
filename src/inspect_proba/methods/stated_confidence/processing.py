@@ -7,7 +7,7 @@ generations per sample.
 from inspect_ai.model import ChatMessage, ChatMessageAssistant, ChatMessageUser, Model
 from inspect_ai.solver import Solver, solver
 
-from inspect_proba.asking.questions import Questions
+from inspect_proba.asking.questions import Questions, check_question_names
 from inspect_proba.asking.reply_format import reply_prompt, reply_schema
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
@@ -50,6 +50,7 @@ async def ask_stated_confidence(
     model: Model, state: State, questions: Questions, settings: AskSettings
 ) -> Answers:
     """Ask for answers, then a confidence in each; no answers if either reply can't be read."""
+    check_question_names(questions)
     prompt = reply_prompt(state, questions, PLAIN_ANSWER, settings.framing)
     conversation = await answer_turn(model, prompt, questions, settings)
     answer_reply = conversation[-1].text

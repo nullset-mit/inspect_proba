@@ -11,7 +11,7 @@ answer codes at probability 0 (the valid-code mass shows it).
 from inspect_ai.model import Model
 from inspect_ai.solver import Solver, solver
 
-from inspect_proba.asking.questions import Questions
+from inspect_proba.asking.questions import Questions, check_question_names
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
 from inspect_proba.methods.coded_calls import ask_coded_questions
@@ -32,6 +32,7 @@ async def ask_option(
     model: Model, state: State, questions: Questions, settings: AskSettings
 ) -> Answers:
     """Ask every question in every order and average the code probabilities."""
+    check_question_names(questions)
     asked = all_question_orders(questions, settings.choice_orders)
     replies = await ask_coded_questions(model, state, asked, settings)
     answers = {

@@ -7,7 +7,7 @@ from the sample, asks the model under test, and stores the answers in the
 sample's metadata, where `answers_from_metadata` finds them again.
 """
 
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable, Coroutine
 from typing import Any
 
 from inspect_ai.model import Model, ModelOutput, get_model
@@ -18,7 +18,7 @@ from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
 from inspect_proba.reading.answers import Answers, answers_to_metadata
 
-Ask = Callable[[Model, State, Questions, AskSettings], Awaitable[Answers]]
+Ask = Callable[[Model, State, Questions, AskSettings], Coroutine[Any, Any, Answers]]
 
 # Where a sample keeps its state; samples without it are asked about their input text.
 STATE_KEY = "state"
@@ -32,6 +32,8 @@ def state_of_sample(sample: TaskState) -> State:
 
 def answering_solver(ask: Ask, questions: Questions, settings: AskSettings) -> Solver:
     """A solver that asks the model under test with `ask` and stores the answers."""
+    # Each ask_* checks the questions too; checking here as well makes a bad
+    # task fail when it is built rather than at its first sample.
     check_question_names(questions)
 
     # Inspect calls solvers with the sample's TaskState as `state`; it is not

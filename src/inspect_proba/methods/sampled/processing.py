@@ -12,7 +12,7 @@ from inspect_ai.model import Model
 from inspect_ai.solver import Solver, solver
 
 from inspect_proba.asking.plain_answer import PLAIN_ANSWER
-from inspect_proba.asking.questions import Questions
+from inspect_proba.asking.questions import Questions, check_question_names
 from inspect_proba.asking.reply_format import reply_prompt, reply_schema
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
@@ -41,6 +41,7 @@ async def ask_sampled(
     model: Model, state: State, questions: Questions, settings: AskSettings
 ) -> Answers:
     """Draw several answers and turn their votes into probabilities."""
+    check_question_names(questions)
     runs = await draw_runs(model, state, questions, settings)
     readable = [run for run in runs if run is not None]
     diagnostics = {"runs": settings.runs, "readable_runs": len(readable), "votes": readable}

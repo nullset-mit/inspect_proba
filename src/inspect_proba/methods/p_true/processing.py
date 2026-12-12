@@ -9,7 +9,7 @@ questions (asking/coded_questions.py, methods/coded_calls.py). A Choice costs tw
 from inspect_ai.model import Model
 from inspect_ai.solver import Solver, solver
 
-from inspect_proba.asking.questions import Questions
+from inspect_proba.asking.questions import Questions, check_question_names
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
 from inspect_proba.methods.coded_calls import ask_coded_questions
@@ -30,6 +30,7 @@ async def ask_p_true(
     model: Model, state: State, questions: Questions, settings: AskSettings
 ) -> Answers:
     """Ask whether each proposed answer is correct and turn P(True) into answers."""
+    check_question_names(questions)
     replies = await ask_coded_questions(model, state, all_proposal_orders(questions), settings)
     p_true = {
         name: p_true_by_proposal(question, replies_about(name, replies))

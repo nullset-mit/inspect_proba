@@ -6,7 +6,7 @@ model that answers natively, such as Jev (``typesafe/jev-latest``).
 from inspect_ai.model import GenerateConfig, Model
 from inspect_ai.solver import Solver, solver
 
-from inspect_proba.asking.questions import Questions
+from inspect_proba.asking.questions import Questions, check_question_names
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.asking.state import State
 from inspect_proba.methods.native.asking import handoff_message
@@ -21,6 +21,7 @@ async def ask_native(
     model: Model, state: State, questions: Questions, settings: AskSettings
 ) -> Answers:
     """Hand over the questions and take the model's answers (none if its service failed)."""
+    check_question_names(questions)
     output = await model.generate([handoff_message(state, questions)], config=GenerateConfig())
     answers = answers_from_output(output)
     if answers is None:
