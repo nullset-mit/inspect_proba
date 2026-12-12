@@ -45,11 +45,13 @@ class CodedQuestion:
         name: The question's name, which its answer will be filed under.
         instructions: The question text.
         options: The options in the order shown.
+        proposal: For the p_true method, the answer being proposed; else None.
     """
 
     name: str
     instructions: str
     options: tuple[CodedOption, ...]
+    proposal: str | None = None
 
     def codes(self) -> list[str]:
         """The codes the model may reply with."""

@@ -60,3 +60,10 @@ Task(dataset=samples, solver=verbalized(questions))
 - `native`: the model answers the typed questions itself and reports its own
   probabilities. For Jev, TypeSafe AI's judging model: `typesafe/jev-latest`,
   with `pip install "inspect-proba[typesafe]"` and `TYPESAFE_API_KEY`.
+- `option`: each answer is listed under a code ("A: ...") and the model's
+  probability of each code as its first token is read off, averaged over
+  option orders. Needs a provider reporting log-probabilities, such as
+  `vllm/<model>` or `hf/<model>`.
+- `p_true`: each answer is proposed in turn and the model's probability that
+  the proposal is correct is read off the same way. Same requirements as
+  `option`.

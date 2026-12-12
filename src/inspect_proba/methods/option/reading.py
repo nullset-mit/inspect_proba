@@ -51,11 +51,15 @@ class CodedReply:
         renormalised = normalised(self.code_probabilities)
         return {self.question.answer_for_code(code): p for code, p in renormalised.items()}
 
-    def record(self) -> dict[str, dict]:
+    def record(self) -> dict[str, Any]:
         """This order as logged: which answer each code stood for, and the codes'
-        raw probabilities, so a later analysis can estimate bias per position."""
+        raw probabilities, so a later analysis can estimate bias per position
+        (and, for p_true, the answer proposed)."""
         codes = {option.code: option.answer for option in self.question.options}
-        return {"codes": codes, "probabilities": self.code_probabilities}
+        record: dict[str, Any] = {"codes": codes, "probabilities": self.code_probabilities}
+        if self.question.proposal is not None:
+            record["proposal"] = self.question.proposal
+        return record
 
 
 def first_token_log_probabilities(output: ModelOutput) -> dict[str, float]:

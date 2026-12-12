@@ -4,6 +4,7 @@ and the model providers."""
 from inspect_proba.methods import (  # noqa: F401
     native,
     option,
+    p_true,
     sampled,
     stated_confidence,
     verbalized,

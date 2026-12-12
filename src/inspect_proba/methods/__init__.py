@@ -15,11 +15,13 @@ each table.
 | stated_confidence | an answer, then how sure it is (no spread over options) | not needed      |
 | native            | the model's own typed answers, such as Jev's          | not needed        |
 | option            | each answer code's probability as the first token     | needed            |
+| p_true            | "is this proposed answer correct?" for every answer   | needed            |
 """
 
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.methods.native import ask_native, native
 from inspect_proba.methods.option import ask_option, option
+from inspect_proba.methods.p_true import ask_p_true, p_true
 from inspect_proba.methods.sampled import ask_sampled, sampled
 from inspect_proba.methods.solver import Ask, answering_solver
 from inspect_proba.methods.stated_confidence import ask_stated_confidence, stated_confidence
@@ -31,6 +33,7 @@ ASK_BY_METHOD: dict[str, Ask] = {
     "stated_confidence": ask_stated_confidence,
     "native": ask_native,
     "option": ask_option,
+    "p_true": ask_p_true,
 }
 
 # The registered solver for each method, for tasks that let the user pick one.
@@ -40,6 +43,7 @@ SOLVER_BY_METHOD = {
     "stated_confidence": stated_confidence,
     "native": native,
     "option": option,
+    "p_true": p_true,
 }
 
 __all__ = [
@@ -50,11 +54,13 @@ __all__ = [
     "answering_solver",
     "ask_native",
     "ask_option",
+    "ask_p_true",
     "ask_sampled",
     "ask_stated_confidence",
     "ask_verbalized",
     "native",
     "option",
+    "p_true",
     "sampled",
     "stated_confidence",
     "verbalized",
