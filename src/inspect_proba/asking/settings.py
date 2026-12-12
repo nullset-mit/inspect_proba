@@ -27,6 +27,11 @@ class AskSettings:
         runs: How many answers the sampled method draws.
         sampling_temperature: The temperature of those draws.
         smoothing: Added to every vote count, so no answer gets probability 0.
+        top_logprobs: How many likely first tokens to ask for (option method).
+        choice_orders: How the option method orders a Choice's options:
+            "rotations" (every cyclic order, one request per option) or
+            "given_and_reversed" (two requests, but position bias only
+            partly cancels).
     """
 
     structured_output: bool = True
@@ -36,6 +41,8 @@ class AskSettings:
     runs: int = 10
     sampling_temperature: float = 1.0
     smoothing: float = 0.5
+    top_logprobs: int = 20
+    choice_orders: Literal["rotations", "given_and_reversed"] = "rotations"
 
     def reply_config(self, schema: ResponseSchema, temperature: float = 0.0) -> GenerateConfig:
         """Generation settings for a JSON reply, at temperature 0 unless given."""
@@ -44,4 +51,16 @@ class AskSettings:
             max_tokens=self.max_tokens,
             reasoning_effort=self.reasoning_effort,
             response_schema=schema if self.structured_output else None,
+        )
+
+    def next_token_config(self) -> GenerateConfig:
+        """Generation settings for reading next-token probabilities: one token,
+        with the likely tokens' log-probabilities. Temperature 1, so that the
+        reported probabilities are the model's own on servers that report them
+        after temperature scaling."""
+        return GenerateConfig(
+            temperature=1.0,
+            max_tokens=1,
+            logprobs=True,
+            top_logprobs=self.top_logprobs,
         )

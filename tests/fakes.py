@@ -1,11 +1,17 @@
 """Stand-ins for models, so tests run without network or downloads."""
 
+import math
 from collections.abc import Callable
 
 from inspect_ai.model import (
+    ChatCompletionChoice,
     ChatMessage,
+    ChatMessageAssistant,
     GenerateConfig,
+    Logprob,
+    Logprobs,
     ModelOutput,
+    TopLogprob,
 )
 
 from inspect_proba import (
@@ -91,3 +97,15 @@ class FakeModel:
         self.configs.append(config)
         reply = self.reply(text)
         return reply if isinstance(reply, ModelOutput) else ModelOutput.from_content("fake", reply)
+
+
+def next_token_output(probabilities: dict[str, float]) -> ModelOutput:
+    """A one-token reply whose likely first tokens have these probabilities."""
+    tokens = [TopLogprob(token=t, logprob=math.log(p)) for t, p in probabilities.items() if p > 0]
+    best = max(tokens, key=lambda top: top.logprob)
+    logprob = Logprob(token=best.token, logprob=best.logprob, top_logprobs=tokens)
+    choice = ChatCompletionChoice(
+        message=ChatMessageAssistant(content=best.token),
+        logprobs=Logprobs(content=[logprob]),
+    )
+    return ModelOutput(model="fake", choices=[choice])
