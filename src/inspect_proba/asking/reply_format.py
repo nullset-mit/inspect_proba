@@ -54,10 +54,15 @@ class ReplyFormat:
     schema_name: str
 
 
+def json_shape(examples: dict[str, str]) -> str:
+    """The format instruction and a reply's shape: reasoning, then each entry's example."""
+    entries = [f'"{name}": {example}' for name, example in examples.items()]
+    return FORMAT_INSTRUCTION + "\n{" + ", ".join([REASONING_EXAMPLE, *entries]) + "}"
+
+
 def reply_shape(questions: Questions, reply: ReplyFormat) -> str:
     """The format instruction and the reply's shape: reasoning, then every question."""
-    entries = [f'"{name}": {reply.example(question)}' for name, question in questions.items()]
-    return FORMAT_INSTRUCTION + "\n{" + ", ".join([REASONING_EXAMPLE, *entries]) + "}"
+    return json_shape({name: reply.example(question) for name, question in questions.items()})
 
 
 def entry_rules(questions: Questions, reply: ReplyFormat) -> str:
@@ -89,8 +94,14 @@ def reply_prompt(
     )
 
 
+def reasoning_first_schema(name: str, entries: dict[str, dict[str, Any]]) -> ResponseSchema:
+    """A structured-output schema: a "reasoning" string first, then these entries."""
+    properties: dict[str, dict[str, Any]] = {"reasoning": {"type": "string"}}
+    properties |= entries
+    return response_schema(name, object_schema(properties))
+
+
 def reply_schema(questions: Questions, reply: ReplyFormat) -> ResponseSchema:
     """The structured-output schema: a "reasoning" string first, then every question's entry."""
-    properties: dict[str, dict[str, Any]] = {"reasoning": {"type": "string"}}
-    properties |= {name: reply.entry_schema(question) for name, question in questions.items()}
-    return response_schema(reply.schema_name, object_schema(properties))
+    entries = {name: reply.entry_schema(question) for name, question in questions.items()}
+    return reasoning_first_schema(reply.schema_name, entries)

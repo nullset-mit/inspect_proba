@@ -21,3 +21,13 @@ def answer_from_option_probabilities(
         return choice_answer_from_probabilities(probabilities)
     by_level = {int(name): probability for name, probability in probabilities.items()}
     return score_answer_from_probabilities(by_level)
+
+
+def answer_from_chosen_option(
+    question: OptionQuestion, chosen: str, confidence: float
+) -> ChoiceAnswer | ScoreAnswer:
+    """The answer from a chosen option and the confidence in it, with no other probabilities."""
+    if isinstance(question, Choice):
+        return ChoiceAnswer(choice=chosen, confidence=confidence, probabilities=None)
+    level = int(chosen)
+    return ScoreAnswer(score=level, level=level, confidence=confidence)

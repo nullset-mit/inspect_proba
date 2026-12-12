@@ -54,3 +54,6 @@ Task(dataset=samples, solver=verbalized(questions))
 - `verbalized`: the model states its probabilities. Works with any chat model.
 - `sampled`: the model answers several times (10 by default) at temperature 1,
   and the answers are counted. Works with any chat model.
+- `stated_confidence`: the model answers, then says how likely each answer is
+  to be correct. A Choice or Score gets only the confidence in its answer.
+  Works with any chat model.

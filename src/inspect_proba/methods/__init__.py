@@ -8,26 +8,30 @@ with any model, such as a grader (ASK_BY_METHOD), and a registered solver for
 tasks (SOLVER_BY_METHOD). A new method adds a folder here and one entry in
 each table.
 
-| method     | probabilities from                    | needs log-probabilities |
-|------------|---------------------------------------|-------------------------|
-| verbalized | probabilities the model writes        | no                      |
-| sampled    | vote shares over several plain answers | no                      |
+| method            | probabilities from                                    | log-probabilities |
+|-------------------|-------------------------------------------------------|-------------------|
+| verbalized        | probabilities the model writes                        | not needed        |
+| sampled           | vote shares over several plain answers                | not needed        |
+| stated_confidence | an answer, then how sure it is (no spread over options) | not needed      |
 """
 
 from inspect_proba.asking.settings import AskSettings
 from inspect_proba.methods.sampled import ask_sampled, sampled
 from inspect_proba.methods.solver import Ask, answering_solver
+from inspect_proba.methods.stated_confidence import ask_stated_confidence, stated_confidence
 from inspect_proba.methods.verbalized import ask_verbalized, verbalized
 
 ASK_BY_METHOD: dict[str, Ask] = {
     "verbalized": ask_verbalized,
     "sampled": ask_sampled,
+    "stated_confidence": ask_stated_confidence,
 }
 
 # The registered solver for each method, for tasks that let the user pick one.
 SOLVER_BY_METHOD = {
     "verbalized": verbalized,
     "sampled": sampled,
+    "stated_confidence": stated_confidence,
 }
 
 __all__ = [
@@ -37,7 +41,9 @@ __all__ = [
     "AskSettings",
     "answering_solver",
     "ask_sampled",
+    "ask_stated_confidence",
     "ask_verbalized",
     "sampled",
+    "stated_confidence",
     "verbalized",
 ]
