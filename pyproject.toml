@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inspect-proba"
-version = "0.1.1"
+version = "0.1.2"
 license = "BSD-3-Clause"
 description = "Probabilities for typed questions from language models, on Inspect AI"
 readme = "README.md"
@@ -14,6 +14,9 @@ dependencies = [
     "inspect-ai>=0.3.295",
     "pydantic>=2",
 ]
+
+[project.urls]
+Source = "https://github.com/nullset-mit/inspect_proba"
 
 [project.optional-dependencies]
 # Jev, TypeSafe AI's judging model (the typesafe provider).

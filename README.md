@@ -3,6 +3,11 @@
 Ask a language model typed questions and get a probability for every answer,
 on [Inspect AI](https://inspect.aisi.org.uk/).
 
+Source: [github.com/nullset-mit/inspect_proba](https://github.com/nullset-mit/inspect_proba).
+For example usage, see [HedBench](https://github.com/nullset-mit/hedbench), a
+benchmark of how well language models judge whether a headline is faithful to
+its article.
+
 ```bash
 pip install inspect-proba
 ```
